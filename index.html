@@ -51,9 +51,10 @@
     .brand{color:#6f7e75;font-size:12px;letter-spacing:2px;font-weight:850}
     .info h3{font-size:20px;margin:6px 0 12px;line-height:1.25}
     .price{font-size:25px;font-weight:900;letter-spacing:-.5px}
+    .cash-nego{margin-top:6px;font-size:12px;font-weight:700;color:#4f7a24}
     .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#6c7872;font-size:14px;margin-top:16px;padding-top:16px;border-top:1.5px solid #eff1ed}
 
-    /* Simulasi kredit di atas tombol tanya unit */
+    /* Simulasi kredit di atas tombol aksi */
     .sim-box{margin-top:16px;padding:14px;border-radius:10px;background:#f5f7f2;border:1px solid #e3e8df}
     .sim-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#3d4c44;margin-bottom:10px}
     .sim-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#55635c;margin-bottom:6px}
@@ -70,9 +71,14 @@
     .cash-only-box{margin-top:16px;padding:14px;border-radius:10px;background:#f8f9f6;border:1px dashed #cbd3c8;font-size:12px;color:#55635c;line-height:1.5}
     .cash-only-box b{color:var(--ink);display:block;margin-bottom:4px}
 
-    .detail{display:block;margin-top:auto;padding-top:14px}
-    .detail a{display:block;background:#f1f5eb;color:var(--ink);text-align:center;padding:15px 12px;border-radius:9px;font-size:15px;font-weight:800;transition:.18s}
-    .detail a:hover{background:var(--green)}
+    /* Tombol aksi terpisah (Tanya ketersediaan & Ajukan kredit) */
+    .detail{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:14px}
+    .detail a{display:block;text-align:center;padding:13px 12px;border-radius:9px;font-size:14px;font-weight:800;transition:.18s}
+    .btn-avail{background:#f1f5eb;color:var(--ink);border:1px solid #dfe6d6}
+    .btn-avail:hover{background:#e4edd9}
+    .btn-credit{background:var(--green);color:var(--ink)}
+    .btn-credit:hover{filter:brightness(.95)}
+
     .empty{grid-column:1/-1;padding:36px;text-align:center;background:white;border-radius:12px;color:var(--muted)}
     .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:16px}
     .panel{background:white;border-radius:12px;padding:28px;box-shadow:0 3px 14px #17271a08}
@@ -167,7 +173,7 @@
         <div class="panel">
           <h3>Komitmen jogjamoto.id</h3>
           <p class="sub">Kami melayani jual beli motor bekas berkualitas di Yogyakarta dengan mengutamakan kenyamanan berkendara, kelengkapan legalitas kendaraan, serta transparansi kondisi unit.</p>
-          <p class="sub">Calon pembeli bisa mengecek unit langsung, mencocokkan spesifikasi serta plat nomor, dan berdiskusi santai sebelum memutuskan. Semua unit selain seri ZX dapat diajukan kredit hingga tenor 48 bulan dengan DP minimal 30%.</p>
+          <p class="sub">Pembelian secara <strong>cash masih bisa nego</strong> langsung saat cek unit di lokasi, sementara untuk pengajuan kredit tersedia DP minimal 30% dengan tenor hingga 48 bulan bagi unit non-ZX.</p>
         </div>
         <div class="panel">
           <h3>Syarat kredit &amp; kontak</h3>
@@ -369,13 +375,13 @@
         const plafonNum = Math.max(0, priceNum - dpNum);
         const cicilanNum = calcMonthlyInstallment(plafonNum, st.tenor);
 
-        const waText = zx
-          ? encodeURIComponent(
-              `Halo Jogjamoto, saya tertarik dengan ${brand} ${model} (${cc}) tahun ${year} [${plate}] seharga Rp ${price} (pembelian cash). Apakah unit masih tersedia?`
-            )
-          : encodeURIComponent(
-              `Halo Jogjamoto, saya tertarik kredit ${brand} ${model} (${cc}) tahun ${year} [${plate}] harga Rp ${price} dengan DP ${st.dpPct}% (Rp ${formatRupiah(dpNum)}) tenor ${st.tenor} bulan (estimasi Rp ${formatRupiah(cicilanNum)}/bln). Apakah unit masih tersedia?`
-            );
+        const waAvailText = encodeURIComponent(
+          `Halo Jogjamoto, apakah motor ${brand} ${model} (${cc}) tahun ${year} [${plate}]${zx ? ' (pembelian cash, bisa nego)' : ' (cash bisa nego / kredit)'} ini masih tersedia?`
+        );
+
+        const waCreditText = encodeURIComponent(
+          `Halo Jogjamoto, saya mau ambil kredit motor ${brand} ${model} (${cc}) tahun ${year} [${plate}] harga Rp ${price} dengan DP ${st.dpPct}% (Rp ${formatRupiah(dpNum)}) dan tenor ${st.tenor} bulan (estimasi Rp ${formatRupiah(cicilanNum)}/bln). Bagaimana proses selanjutnya?`
+        );
 
         const simHtml = zx
           ? `
@@ -428,6 +434,19 @@
             </div>
           `;
 
+        const actionButtonsHtml = zx
+          ? `
+            <div class="detail">
+              <a class="btn-credit" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waAvailText}">Tanya ketersediaan unit ↗</a>
+            </div>
+          `
+          : `
+            <div class="detail">
+              <a class="btn-avail" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waAvailText}">Tanya ketersediaan unit ↗</a>
+              <a class="btn-credit" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waCreditText}">Ajukan kredit ini ↗</a>
+            </div>
+          `;
+
         return `
           <article class="card">
             <div class="bike">
@@ -442,17 +461,13 @@
               <div class="brand">${brand.toUpperCase()} · ${cc.toUpperCase()}</div>
               <h3>${model}</h3>
               <div class="price">Rp ${price}</div>
+              <div class="cash-nego">Pembelian cash masih bisa nego</div>
               <div class="meta">
                 <span>Thn ${year}</span>
                 <span>${plate}</span>
               </div>
-              <div class="meta" style="margin-top:10px;padding-top:10px;font-size:13px">
-                <span>📍 ${loc}</span>
-              </div>
               ${simHtml}
-              <div class="detail">
-                <a target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waText}">Tanya unit ini ↗</a>
-              </div>
+              ${actionButtonsHtml}
             </div>
           </article>
         `;
