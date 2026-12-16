@@ -6,11 +6,14 @@
   <title>jogjamoto.id — Motor Nyaman, Legalitas Aman</title>
   <meta name="description" content="Motor nyaman, Legalitas aman, Berkendara pun Tenang bersama jogjamoto.id di Gg. Melati, Purbayan, Kotagede, Yogyakarta.">
   <style>
+    /* Variabel tema & warna utama katalog */
     :root{--ink:#15201c;--muted:#6f7b75;--paper:#f5f6f2;--green:#b8f36b;--dark:#10251d}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
     a{color:inherit;text-decoration:none}
+
+    /* Layout & navigasi */
     .wrap{max-width:1180px;margin:auto;padding:0 28px}
     .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}
     .logo{font-size:22px;font-weight:900;letter-spacing:-1px}
@@ -18,6 +21,8 @@
     .links{display:flex;gap:30px;font-size:14px;color:#45514b}
     .cta{background:var(--green);color:var(--ink);padding:13px 20px;border-radius:5px;font-weight:750;font-size:14px;display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;transition:.18s}
     .cta:hover{filter:brightness(.96);transform:translateY(-1px)}
+
+    /* Bagian hero gelap */
     .hero{background:var(--dark);border-radius:14px;min-height:440px;position:relative;overflow:hidden;padding:64px;color:white;display:flex;align-items:center}
     .hero:after{content:'🏍';position:absolute;font-size:250px;right:8%;bottom:-25px;filter:drop-shadow(0 30px 30px #0008);transform:rotate(-12deg)}
     .hero-copy{max-width:570px;position:relative;z-index:1}
@@ -27,6 +32,8 @@
     .hero .cta{margin-top:12px}
     .stats{display:flex;gap:28px;margin-top:34px;color:#d3ddd7;font-size:13px;flex-wrap:wrap}
     .stats b{color:white;font-size:18px;display:block}
+
+    /* Bagian katalog & toolbar filter/pencarian */
     .section{padding:66px 0}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
     .section h2{font-size:32px;letter-spacing:-1.4px;margin:7px 0}
@@ -38,6 +45,8 @@
     .filter.active{background:var(--dark);color:white;border-color:var(--dark)}
     .search{min-width:250px;border:1px solid #d6ddd4;background:white;border-radius:99px;padding:10px 16px;font-size:13px;color:var(--ink);outline:none}
     .search:focus{border-color:var(--dark)}
+
+    /* Grid kartu unit motor */
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
     .card{background:white;border-radius:12px;overflow:hidden;transition:.2s;box-shadow:0 3px 14px #17271a08;display:flex;flex-direction:column}
     .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #17271a14}
@@ -54,7 +63,7 @@
     .cash-nego{margin-top:6px;font-size:12px;font-weight:700;color:#4f7a24}
     .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#6c7872;font-size:14px;margin-top:16px;padding-top:16px;border-top:1.5px solid #eff1ed}
 
-    /* Simulasi kredit di atas tombol aksi */
+    /* Simulasi kredit langsung di dalam setiap kartu */
     .sim-box{margin-top:16px;padding:14px;border-radius:10px;background:#f5f7f2;border:1px solid #e3e8df}
     .sim-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#3d4c44;margin-bottom:10px}
     .sim-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#55635c;margin-bottom:6px}
@@ -71,7 +80,7 @@
     .cash-only-box{margin-top:16px;padding:14px;border-radius:10px;background:#f8f9f6;border:1px dashed #cbd3c8;font-size:12px;color:#55635c;line-height:1.5}
     .cash-only-box b{color:var(--ink);display:block;margin-bottom:4px}
 
-    /* Tombol aksi terpisah (Tanya ketersediaan & Ajukan kredit) */
+    /* Tombol aksi kartu */
     .detail{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:14px}
     .detail a{display:block;text-align:center;padding:13px 12px;border-radius:9px;font-size:14px;font-weight:800;transition:.18s}
     .btn-avail{background:#f1f5eb;color:var(--ink);border:1px solid #dfe6d6}
@@ -79,6 +88,7 @@
     .btn-credit{background:var(--green);color:var(--ink)}
     .btn-credit:hover{filter:brightness(.95)}
 
+    /* Bagian profil, syarat kredit, banner & footer */
     .empty{grid-column:1/-1;padding:36px;text-align:center;background:white;border-radius:12px;color:var(--muted)}
     .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:16px}
     .panel{background:white;border-radius:12px;padding:28px;box-shadow:0 3px 14px #17271a08}
@@ -89,6 +99,8 @@
     .footer{background:var(--dark);color:#d7e1da;padding:35px 0;margin-top:56px}
     .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;flex-wrap:wrap}
     .foot small{color:#91a198;line-height:1.7}
+
+    /* Responsif tablet & mobile */
     @media(max-width:900px){
       .grid{grid-template-columns:repeat(2,1fr)}
       .about-grid{grid-template-columns:1fr}
@@ -131,7 +143,7 @@
         <p>Showroom jual beli motor bekas pilihan di Kotagede, Yogyakarta. Unit terseleksi, surat jelas, siap cek langsung ke lokasi.</p>
         <a class="cta" href="#motor">Jelajahi motor ↓</a>
         <div class="stats">
-          <div><b>26+</b>unit katalog aktif</div>
+          <div><b id="hero-total-bikes">36+</b>unit katalog aktif</div>
           <div><b>Menerima</b>pembayaran cash dan kredit</div>
           <div><b>Kotagede</b>Gg. Melati, Purbayan</div>
         </div>
@@ -143,7 +155,7 @@
         <div>
           <div class="eyebrow" style="color:#639a30">Koleksi terbaru</div>
           <h2>Cari motor favoritmu</h2>
-          <div class="sub">Pilihan unit matic dan sport siap pantau di Gg. Melati, Purbayan, Kotagede, Yogyakarta. Simulasi kredit DP min. 30% s.d. 48 bulan (khusus ZX cash).</div>
+          <div class="sub">Pilihan unit matic dan sport siap pantau di Gg. Melati, Purbayan, Kotagede, Yogyakarta. Simulasi kredit DP min. 30% s.d. 48 bulan (khusus seri ZX cash only).</div>
         </div>
         <span id="count" class="sub"></span>
       </div>
@@ -173,7 +185,7 @@
         <div class="panel">
           <h3>Komitmen jogjamoto.id</h3>
           <p class="sub">Kami melayani jual beli motor bekas berkualitas di Yogyakarta dengan mengutamakan kenyamanan berkendara, kelengkapan legalitas kendaraan, serta transparansi kondisi unit.</p>
-          <p class="sub">Pembelian secara <strong>cash masih bisa nego</strong> langsung saat cek unit di lokasi, sementara untuk pengajuan kredit tersedia DP minimal 30% dengan tenor hingga 48 bulan bagi unit non-ZX.</p>
+          <p class="sub">Pembelian secara <strong>cash masih bisa nego</strong> langsung saat cek unit di lokasi, sementara untuk pengajuan kredit tersedia DP minimal 30% dengan tenor 12, 18, 24, 30, 36, dan 48 bulan bagi unit non-ZX.</p>
         </div>
         <div class="panel">
           <h3>Syarat kredit &amp; kontak</h3>
@@ -218,59 +230,57 @@
     const LOCATION = 'Gg. Melati, Purbayan, Kotagede';
     const TENORS = [12, 18, 24, 30, 36, 48];
 
-    // Tabel acuan angsuran per plafon (Rp) dan tenor (bulan)
-    const RATE_TABLE = [
-      { plafon: 5000000,  rates: { 12: 493333,  18: 350556,  24: 277917,  30: 233333,  36: 202778 } },
-      { plafon: 7500000,  rates: { 12: 742083,  18: 527222,  24: 417917,  30: 350833,  36: 304861 } },
-      { plafon: 10000000, rates: { 12: 986667,  18: 701111,  24: 555833,  30: 466667,  36: 405556 } },
-      { plafon: 12500000, rates: { 12: 1235417, 18: 877778,  24: 695833,  30: 584167,  36: 507639 } },
-      { plafon: 15000000, rates: { 12: 1480000, 18: 1051667, 24: 833750,  30: 700000,  36: 608333 } },
-      { plafon: 18000000, rates: { 12: 1773500, 18: 1260333, 24: 999250,  30: 839000,  36: 729167 } },
-      { plafon: 20000000, rates: { 12: 1969167, 18: 1399444, 24: 1109583, 30: 931667,  36: 809722 } },
-      { plafon: 22500000, rates: { 12: 2217917, 18: 1576111, 24: 1249583, 30: 1049167, 36: 911806 } },
-      { plafon: 25000000, rates: { 12: 2462500, 18: 1750000, 24: 1387500, 30: 1165000, 36: 1012500 } },
-      { plafon: 30000000, rates: { 12: 2951667, 18: 2097778, 24: 1663333, 30: 1396667, 36: 1213889, 48: 1004167 } },
-      { plafon: 35000000, rates: { 12: 3445000, 18: 2448333, 24: 1941250, 30: 1630000, 36: 1416667, 48: 1163125 } },
-      { plafon: 40000000, rates: { 12: 3934167, 18: 2796111, 24: 2217083, 30: 1861667, 36: 1618056, 48: 1328542 } },
-      { plafon: 45000000, rates: { 12: 4423333, 18: 3143889, 24: 2492917, 30: 2093333, 36: 1819444, 48: 1493958 } },
-      { plafon: 50000000, rates: { 12: 4912500, 18: 3491667, 24: 2768750, 30: 2325000, 36: 2020833, 48: 1659375 } },
-      { plafon: 55000000, rates: { 12: 5405833, 18: 3842222, 24: 3046667, 30: 2558333, 36: 2223611, 48: 1825833 } }
-    ];
-
-    // [brand, model, price, year, cc, plate, location, kind, emoji, photo]
+    // Daftar lengkap 36 unit aktif katalog jogjamoto.id beserta jalur foto di folder images/
+    // Format: [brand, model, price, year, cc, plate, location, kind, emoji, photo]
     const bikes = [
-      ['Yamaha', 'Aerox ABS', '23.500.000', '2023', '155cc', 'AB 4497 TM (03·28)', LOCATION, 'Matic', '🏍️', 'images/aerox-abs-2023.jpg'],
-      ['Honda', 'Beat CBS', '18.200.000', '2025', '110cc', 'AB 5824 WR (08·30)', LOCATION, 'Matic', '🏍️', 'images/beat-cbs-2025.jpg'],
-      ['Honda', 'Beat Street', '16.500.000', '2023', '110cc', 'AB 5241 HP (03·28)', LOCATION, 'Matic', '🏍️', 'images/beat-street-2023.jpg'],
-      ['Honda', 'Beat Street', '18.500.000', '2024', '110cc', 'AB 2713 BS (08·29)', LOCATION, 'Matic', '🏍️', 'images/beat-street-2024.jpg'],
-      ['Honda', 'CB 150 R', '13.200.000', '2017', '150cc', 'AB 3248 HA (05·27)', LOCATION, 'Sport', '🏍️', 'images/cb150r-2017.jpg'],
-      ['Honda', 'CBR 150 R Facelift', '16.700.000', '2019', '150cc', 'B 6127 H (04·30)', LOCATION, 'Sport', '🏍️', 'images/cbr-facelift-2019.jpg'],
-      ['Honda', 'Genio', '13.700.000', '2020', '110cc', 'AB 5910 CP (01·30)', LOCATION, 'Matic', '🏍️', 'images/genio-2020.jpg'],
-      ['Yamaha', 'Mio J', '8.000.000', '2012', '115cc', 'AB 2164 R (10·27)', LOCATION, 'Matic', '🏍️', 'images/mio-j-2012.jpg'],
-      ['Yamaha', 'Mio M3', '10.300.000', '2017', '125cc', 'AB 3602 GA (04·27)', LOCATION, 'Matic', '🏍️', 'images/mio-m3-2017.jpg'],
-      ['Honda', 'Scoopy', '12.700.000', '2016', '110cc', 'AB 4903 OK (12·31)', LOCATION, 'Matic', '🏍️', 'images/scoopy-2016.jpg'],
-      ['Honda', 'Scoopy', '21.800.000', '2025', '110cc', 'AB 2286 EAC (07·30)', LOCATION, 'Matic', '🏍️', 'images/scoopy-2025.jpg'],
-      ['Yamaha', 'Soul GT', '11.400.000', '2015', '125cc', 'AB 3096 XH (11·30)', LOCATION, 'Matic', '🏍️', 'images/soul-gt-2015.jpg'],
-      ['Honda', 'Spacy', '11.000.000', '2017', '110cc', 'AB 4348 EA (02·27)', LOCATION, 'Matic', '🛵', 'images/Spacy_01.jpg'],
-      ['Honda', 'Stylo 160', '27.700.000', '2024', '160cc', 'AB 3988 KI (08·29)', LOCATION, 'Matic', '🏍️', 'images/stylo-2024-a.jpg'],
-      ['Honda', 'Stylo 160', '27.700.000', '2024', '160cc', 'AB 4501 KH (08·29)', LOCATION, 'Matic', '🏍️', 'images/stylo-2024-b.jpg'],
-      ['Honda', 'Vario 110', '8.200.000', '2012', '110cc', 'AB 6439 KL (12·27)', LOCATION, 'Matic', '🏍️', 'images/vario-110-2012.jpg'],
-      ['Honda', 'Vario 125', '13.500.000', '2013', '125cc', 'AB 3864 NB (08·30)', LOCATION, 'Matic', '🏍️', 'images/vario-125-2013.jpg'],
-      ['Honda', 'Vario 160', '22.200.000', '2022', '160cc', 'AB 5088 ID (07·27)', LOCATION, 'Matic', '🏍️', 'images/vario-160-2022.jpg'],
-      ['Honda', 'Vario CBS 160', '22.500.000', '2023', '160cc', 'AB 2703 YV (03·28)', LOCATION, 'Matic', '🏍️', 'images/vario-160-cbs-2023.jpg'],
-      ['Honda', 'Vario LED', '12.700.000', '2016', '110cc', 'AB 2493 ZU (10·31)', LOCATION, 'Matic', '🏍️', 'images/vario-led-2016.jpg'],
-      ['Honda', 'Vario LED', '16.700.000', '2017', '125cc', 'AB 3284 LA (11·27)', LOCATION, 'Matic', '🏍️', 'images/vario-led-2017.jpg'],
-      ['Honda', 'Vario LED', '20.500.000', '2021', '125cc', 'AB 4145 FO (12·31)', LOCATION, 'Matic', '🏍️', 'images/vario-led-2021.jpg'],
-      ['Yamaha', 'X-Ride LED', '11.900.000', '2017', '125cc', 'AB 4709 DX (10·27)', LOCATION, 'Matic', '🏍️', 'images/x-ride-led-2017.jpg'],
-      ['Yamaha', 'Xeon GT', '8.900.000', '2015', '125cc', 'AB 3092 OY (01·30)', LOCATION, 'Matic', '🏍️', 'images/xeon-gt-2015.jpg'],
+      ['Yamaha', 'Aerox ABS', '23.500.000', '2023', '155cc', 'AB 4497 TM (Yogya)', LOCATION, 'Matic', '🏍️', 'images/aerox-abs-2023.jpg'],
+      ['Honda', 'Beat CBS', '18.200.000', '2025', '110cc', 'AB 5824 WR (Yogya)', LOCATION, 'Matic', '🏍️', 'images/beat-cbs-2025.jpg'],
+      ['Honda', 'Beat Street', '16.500.000', '2023', '110cc', 'AB 5241 HP (Yogya)', LOCATION, 'Matic', '🏍️', 'images/beat-street-2023.jpg'],
+      ['Honda', 'Beat Street', '18.500.000', '2024', '110cc', 'AB 2713 BS (Yogya)', LOCATION, 'Matic', '🏍️', 'images/beat-street-2024.jpg'],
+      ['Honda', 'CB 150 R', '13.200.000', '2017', '150cc', 'AB 3248 HA (Yogya)', LOCATION, 'Sport', '🏍️', 'images/cb150r-2017.jpg'],
+      ['Honda', 'CBR 150 R Facelift', '16.700.000', '2019', '150cc', 'AB 6127 HI (Yogya)', LOCATION, 'Sport', '🏍️', 'images/cbr-facelift-2019.jpg'],
+      ['Honda', 'Genio', '13.700.000', '2020', '110cc', 'AB 5910 CP (Yogya)', LOCATION, 'Matic', '🏍️', 'images/genio-2020.jpg'],
+      ['Honda', 'Beat Deluxe', '18.500.000', '2024', '110cc', 'AB 3784 WB (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-beat-deluxe-110-2024-wo-2026-12-16.jpg'],
+      ['Honda', 'Beat Deluxe Keyless', '18.500.000', '2024', '110cc', 'AB 3053 QF (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-beat-deluxe-keyless-110-2024-qf-2026-12-16.jpg'],
+      ['Honda', 'Beat Eco', '13.700.000', '2017', '110cc', 'AB 4862 FA (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-beat-eco-110-2017-2026-12-16.jpg'],
+      ['Honda', 'PCX ABS', '28.700.000', '2021', '160cc', 'AB 4171 UV (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-pcx-abs-160-2021-2026-12-16.jpg'],
+      ['Honda', 'Scoopy', '16.700.000', '2019', '110cc', 'AB 3843 ZJ (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-scoopy-110-2019-2026-12-16.jpg'],
+      ['Honda', 'Supra Helm In', '9.000.000', '2013', '125cc', 'AB 6681 UQ (Yogya)', LOCATION, 'Bebek', '🏍️', 'images/honda-supra-helm-in-125-2013-2026-12-16.jpg'],
+      ['Honda', 'Vario', '13.500.000', '2013', '125cc', 'AB 3864 NB (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-vario-125-2013-2026-12-16.jpg'],
+      ['Honda', 'Vario LED', '20.500.000', '2021', '125cc', 'AB 4692 GR (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-vario-led-125-2021-2026-12-16.jpg'],
+      ['Honda', 'Vario LED', '24.700.000', '2025', '125cc', 'AB 4833 OP (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-vario-led-125-2025-2026-12-16.jpg'],
+      ['Honda', 'Vario LED', '20.000.000', '2018', '150cc', 'AB 5030 IB (Yogya)', LOCATION, 'Matic', '🏍️', 'images/honda-vario-led-150-2018-2026-12-16.jpg'],
+      ['Yamaha', 'Mio J', '8.000.000', '2012', '115cc', 'AB 2164 R (Yogya)', LOCATION, 'Matic', '🏍️', 'images/mio-j-2012.jpg'],
+      ['Honda', 'Scoopy', '12.700.000', '2016', '110cc', 'AB 4903 OK (Yogya)', LOCATION, 'Matic', '🏍️', 'images/scoopy-2016.jpg'],
+      ['Honda', 'Scoopy', '21.800.000', '2025', '110cc', 'AB 2286 EAC (Yogya)', LOCATION, 'Matic', '🏍️', 'images/scoopy-2025.jpg'],
+      ['Yamaha', 'Soul GT', '11.400.000', '2015', '125cc', 'AB 3096 XH (Yogya)', LOCATION, 'Matic', '🏍️', 'images/soul-gt-2015.jpg'],
+      ['Honda', 'Stylo', '27.700.000', '2024', '160cc', 'AB 3988 KI (Yogya)', LOCATION, 'Matic', '🏍️', 'images/stylo-2024-a.jpg'],
+      ['Honda', 'Stylo', '27.700.000', '2024', '160cc', 'AB 4501 KH (Yogya)', LOCATION, 'Matic', '🏍️', 'images/stylo-2024-b.jpg'],
+      ['Honda', 'Vario', '8.200.000', '2012', '110cc', 'AB 6439 KL (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-110-2012.jpg'],
+      ['Honda', 'Vario', '13.500.000', '2013', '125cc', 'AB 3864 NB (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-125-2013.jpg'],
+      ['Honda', 'Vario 160', '22.200.000', '2022', '160cc', 'AB 5088 ID (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-160-2022.jpg'],
+      ['Honda', 'Vario CBS', '22.500.000', '2023', '160cc', 'AB 2703 YV (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-160-cbs-2023.jpg'],
+      ['Honda', 'Vario LED', '12.700.000', '2016', '110cc', 'AB 2493 ZU (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-led-2016.jpg'],
+      ['Honda', 'Vario LED', '16.700.000', '2017', '125cc', 'AB 3284 LA (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-led-2017.jpg'],
+      ['Honda', 'Vario LED', '20.500.000', '2021', '125cc', 'AB 4145 FO (Yogya)', LOCATION, 'Matic', '🏍️', 'images/vario-led-2021.jpg'],
+      ['Yamaha', 'X Ride LED', '11.900.000', '2017', '125cc', 'AB 4709 DX (Yogya)', LOCATION, 'Matic', '🏍️', 'images/x-ride-led-2017.jpg'],
+      ['Yamaha', 'Xeon GT', '8.900.000', '2015', '125cc', 'AB 3092 OY (Yogya)', LOCATION, 'Matic', '🏍️', 'images/xeon-gt-2015.jpg'],
+      ['Yamaha', 'Aerox', '24.700.000', '2022', '155cc', 'Plat AB (Yogya)', LOCATION, 'Matic', '🏍️', 'images/yamaha-aerox-155-2022-2026-12-16.jpg'],
+      ['Yamaha', 'Lexy', '16.700.000', '2020', '125cc', 'AB 4099 SI (Yogya)', LOCATION, 'Matic', '🏍️', 'images/yamaha-lexy-125-2020-2026-12-16.jpg'],
       ['Kawasaki', 'ZX-25R ABS QS SE KRT', '100.000.000', '2021', '250cc', 'Unit 250cc KRT', LOCATION, 'Sport', '🏍️', 'images/zx25r-2021.jpg'],
       ['Kawasaki', 'ZX-25R ABS QS SE', '98.000.000', '2022', '250cc', 'B 5154...', LOCATION, 'Sport', '🏍️', 'images/zx25r-2022.jpg']
     ];
 
     let currentKind = 'Semua';
 
-    // State simulasi per index motor: { dpPct: 30, tenor: 48 }
+    // State simulasi kredit per unit: DP awal 30% dan tenor awal 48 bulan
     const simState = bikes.map(() => ({ dpPct: 30, tenor: 48 }));
+
+    // Sinkronkan jumlah unit aktif pada hero stats secara dinamis dari bikes.length
+    const heroTotalEl = document.querySelector('#hero-total-bikes');
+    if (heroTotalEl) {
+      heroTotalEl.textContent = `${bikes.length}+`;
+    }
 
     function parseRupiah(str) {
       return Number(String(str).replace(/\D/g, '')) || 0;
@@ -284,7 +294,7 @@
       return `${brand} ${model}`.toLowerCase().includes('zx');
     }
 
-    // Ilustrasi vektor motor untuk fallback tampilan pratinjau
+    // Ilustrasi vektor fallback ketika foto lokal belum tersedia
     function getBikeSvg(kind, brand) {
       const accent = brand === 'Yamaha' ? '#3b82f6' : brand === 'Kawasaki' ? '#22c55e' : '#ef4444';
       if (kind === 'Sport') {
@@ -315,38 +325,14 @@
       `;
     }
 
-    // Rumus angsuran bulanan berbasis acuan tabel plafon & tenor (termasuk tenor 48 bulan)
-    function calcMonthlyInstallment(plafon, tenor) {
-      if (plafon <= 0) return 0;
-
-      const pts = RATE_TABLE
-        .filter(row => typeof row.rates[tenor] === 'number')
-        .map(row => ({ plafon: row.plafon, angsuran: row.rates[tenor] }));
-
-      if (pts.length > 0) {
-        if (plafon <= pts[0].plafon) {
-          return Math.round(pts[0].angsuran * (plafon / pts[0].plafon));
-        }
-        if (plafon >= pts[pts.length - 1].plafon) {
-          const last = pts[pts.length - 1];
-          const prev = pts[pts.length - 2] || { plafon: 0, angsuran: 0 };
-          const slope = (last.angsuran - prev.angsuran) / (last.plafon - prev.plafon);
-          return Math.round(last.angsuran + slope * (plafon - last.plafon));
-        }
-        for (let i = 0; i < pts.length - 1; i++) {
-          const a = pts[i];
-          const b = pts[i + 1];
-          if (plafon >= a.plafon && plafon <= b.plafon) {
-            const ratio = (plafon - a.plafon) / (b.plafon - a.plafon);
-            return Math.round(a.angsuran + ratio * (b.angsuran - a.angsuran));
-          }
-        }
-      }
-
-      const pokokBulanan = plafon / tenor;
-      const tahun = tenor / 12;
-      const marginTahunanPct = tenor <= 12 ? 0.1807 : tenor <= 24 ? 0.1653 : tenor <= 36 ? 0.1522 : 0.1517;
-      return Math.round(pokokBulanan + (plafon * marginTahunanPct * tahun) / tenor);
+    // Rumus angsuran bulanan konsisten untuk semua tenor (12, 18, 24, 30, 36, 48 bulan):
+    // kurangan = priceNum - dpNum
+    // bunga = kurangan * 0.017
+    // cicilanNum = Math.round((kurangan / tenor) + bunga)
+    function calcMonthlyInstallment(kurangan, tenor) {
+      if (kurangan <= 0 || tenor <= 0) return 0;
+      const bunga = kurangan * 0.017;
+      return Math.round((kurangan / tenor) + bunga);
     }
 
     function render() {
@@ -372,15 +358,15 @@
         const zx = isZxUnit(brand, model);
         const st = simState[idx];
         const dpNum = Math.round(priceNum * (st.dpPct / 100));
-        const plafonNum = Math.max(0, priceNum - dpNum);
-        const cicilanNum = calcMonthlyInstallment(plafonNum, st.tenor);
+        const kuranganNum = Math.max(0, priceNum - dpNum);
+        const cicilanNum = calcMonthlyInstallment(kuranganNum, st.tenor);
 
         const waAvailText = encodeURIComponent(
           `Halo Jogjamoto, apakah motor ${brand} ${model} (${cc}) tahun ${year} [${plate}]${zx ? ' (pembelian cash, bisa nego)' : ' (cash bisa nego / kredit)'} ini masih tersedia?`
         );
 
         const waCreditText = encodeURIComponent(
-          `Halo Jogjamoto, saya mau ambil kredit motor ${brand} ${model} (${cc}) tahun ${year} [${plate}] harga Rp ${price} dengan DP ${st.dpPct}% (Rp ${formatRupiah(dpNum)}) dan tenor ${st.tenor} bulan (estimasi Rp ${formatRupiah(cicilanNum)}/bln). Bagaimana proses selanjutnya?`
+          `Halo Jogjamoto, saya mau ambil kredit motor ${brand} ${model} (${cc}) tahun ${year} [${plate}] harga Rp ${price} dengan DP ${st.dpPct}% (Rp ${formatRupiah(dpNum)}), kurangan Rp ${formatRupiah(kuranganNum)}, dan tenor ${st.tenor} bulan (estimasi Rp ${formatRupiah(cicilanNum)}/bln). Bagaimana proses selanjutnya?`
         );
 
         const simHtml = zx
@@ -411,8 +397,8 @@
                 aria-label="Persentase DP untuk ${brand} ${model}"
               >
               <div class="sim-row">
-                <span>Plafon pinjaman</span>
-                <b>Rp ${formatRupiah(plafonNum)}</b>
+                <span>Kurangan</span>
+                <b>Rp ${formatRupiah(kuranganNum)}</b>
               </div>
               <div class="tenor-list">
                 ${TENORS.map(t => `
