@@ -143,7 +143,7 @@
         <p>Showroom jual beli motor bekas pilihan di Kotagede, Yogyakarta. Unit terseleksi, surat jelas, siap cek langsung ke lokasi.</p>
         <a class="cta" href="#motor">Jelajahi motor ↓</a>
         <div class="stats">
-          <div><b id="hero-total-bikes">36+</b>unit katalog aktif</div>
+          <div><b id="hero-total-bikes">37+</b>unit katalog aktif</div>
           <div><b>Menerima</b>pembayaran cash dan kredit</div>
           <div><b>Kotagede</b>Gg. Melati, Purbayan</div>
         </div>
@@ -267,7 +267,9 @@
       ['Yamaha', 'Aerox', '24.700.000', '2022', '155cc', 'Plat AB 3379 YO (Sleman)', LOCATION, 'Matic', '🏍️', 'images/yamaha-aerox-155-2022-2026-12-16.jpg'],
       ['Yamaha', 'Lexy', '16.700.000', '2020', '125cc', 'AB 4099 SI (Yogya)', LOCATION, 'Matic', '🏍️', 'images/yamaha-lexy-125-2020-2026-12-16.jpg'],
       ['Kawasaki', 'ZX-25R ABS QS SE KRT', '100.000.000', '2021', '250cc', 'Unit 250cc KRT', LOCATION, 'Sport', '🏍️', 'images/zx25r-2021.jpg'],
-      ['Kawasaki', 'ZX-25R ABS QS SE', '98.000.000', '2022', '250cc', 'B 5154 FGN (Cikarang)', LOCATION, 'Sport', '🏍️', 'images/zx25r-2022.jpg']
+      ['Kawasaki', 'ZX-25R ABS QS SE', '98.000.000', '2022', '250cc', 'B 5154 FGN (Cikarang)', LOCATION, 'Sport', '🏍️', 'images/zx25r-2022.jpg'],
+      ['Yamaha', 'Nmax Old', '22.900.000', '2017', '155cc', 'AB 4697 DX (Sleman)', LOCATION, 'Matic', '🏍️', 'images/Nmax-17-des_01.jpg'],
+      ['Honda', 'Vario LED Old', '17.200.000', '2015', '150cc', 'AB 6037 SV (Sleman)', LOCATION, 'Matic', '🏍️', 'images/vario-17-des_01.jpg']
     ];
 
     let currentKind = 'Semua';
@@ -342,7 +344,8 @@
           const matchKind = currentKind === 'Semua' || b[7] === currentKind;
           const haystack = `${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[4]} ${b[5]} ${b[6]} ${b[7]}`.toLowerCase();
           return matchKind && (!q || haystack.includes(q));
-        });
+        })
+        .sort((a, b) => parseRupiah(a.b[2]) - parseRupiah(b.b[2]));
 
       document.querySelector('#count').textContent = `${list.length} dari ${bikes.length} unit ditampilkan`;
 
