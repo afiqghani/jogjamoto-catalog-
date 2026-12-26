@@ -143,7 +143,7 @@
         <p>Showroom jual beli motor bekas pilihan di Kotagede, Yogyakarta. Unit terseleksi, surat jelas, siap cek langsung ke lokasi.</p>
         <a class="cta" href="#motor">Jelajahi motor ↓</a>
         <div class="stats">
-          <div><b id="hero-total-bikes">37+</b>unit katalog aktif</div>
+          <div><b id="hero-total-bikes">33+</b>unit katalog aktif</div>
           <div><b>Menerima</b>pembayaran cash dan kredit</div>
           <div><b>Kotagede</b>Gg. Melati, Purbayan</div>
         </div>
@@ -230,7 +230,7 @@
     const LOCATION = 'Gg. Melati, Purbayan, Kotagede';
     const TENORS = [12, 18, 24, 30, 36, 48];
 
-    // Daftar lengkap unit aktif katalog jogjamoto.id beserta jalur foto di folder images/
+    // Daftar lengkap 33 unit aktif katalog jogjamoto.id beserta jalur foto huruf kecil di folder images/
     // Format: [brand, model, price, year, cc, plate, location, kind, emoji, photo]
     const bikes = [
       ['Honda', 'Beat CBS', '18.200.000', '2025', '110cc', 'AB 5824 WR (Gunung Kidul)', LOCATION, 'Matic', '🏍️', 'images/beat-cbs-2025.jpg'],
@@ -261,11 +261,11 @@
       ['Yamaha', 'Lexy', '16.700.000', '2020', '125cc', 'AB 4099 SI (Yogya)', LOCATION, 'Matic', '🏍️', 'images/yamaha-lexy-125-2020-2026-12-16.jpg'],
       ['Kawasaki', 'ZX-25R ABS QS SE KRT', '100.000.000', '2021', '250cc', 'Unit 250cc KRT', LOCATION, 'Sport', '🏍️', 'images/zx25r-2021.jpg'],
       ['Kawasaki', 'ZX-25R ABS QS SE', '98.000.000', '2022', '250cc', 'B 5154 FGN (Cikarang)', LOCATION, 'Sport', '🏍️', 'images/zx25r-2022.jpg'],
-     ['Yamaha', 'Nmax Old', '22.700.000', '2016', '155cc', 'AB 6444 CY (Sleman)', LOCATION, 'Matic', '🏍️', 'images/nmax-19-des_01.jpg'],
-['Honda', 'Cb150R', '9.700.000', '2014', '150cc', 'AB 2315 IN (Sleman)', LOCATION, 'Sport', '🏍️', 'images/cb-26-des_01.jpg'],
-['Honda', 'Beat Street', '13.500.000', '2018', '110cc', 'AB 2809 MX (Sleman)', LOCATION, 'Matic', '🏍️', 'images/street-26-des_01.jpg'],
-['Honda', 'Beat Cbs', '15.200.000', '2022', '110cc', 'AB 4349 RR (Wonosari)', LOCATION, 'Matic', '🏍️', 'images/beat-23-des_01.jpg'],
-['Honda', 'Scoopy iss', '15.900.000', '2018', '110cc', 'AB 3286 BL (Kulon Progo)', LOCATION, 'Matic', '🏍️', 'images/scoopy-23-des_01.jpg'],
+      ['Yamaha', 'Nmax Old', '22.700.000', '2016', '155cc', 'AB 6444 CY (Sleman)', LOCATION, 'Matic', '🏍️', 'images/nmax-19-des_01.jpg'],
+      ['Honda', 'Cb150R', '9.700.000', '2014', '150cc', 'AB 2315 IN (Sleman)', LOCATION, 'Sport', '🏍️', 'images/cb-26-des_01.jpg'],
+      ['Honda', 'Beat Street', '13.500.000', '2018', '110cc', 'AB 2809 MX (Sleman)', LOCATION, 'Matic', '🏍️', 'images/street-26-des_01.jpg'],
+      ['Honda', 'Beat Cbs', '15.200.000', '2022', '110cc', 'AB 4349 RR (Wonosari)', LOCATION, 'Matic', '🏍️', 'images/beat-23-des_01.jpg'],
+      ['Honda', 'Scoopy iss', '15.900.000', '2018', '110cc', 'AB 3286 BL (Kulon Progo)', LOCATION, 'Matic', '🏍️', 'images/scoopy-23-des_01.jpg'],
     ];
 
     let currentKind = 'Semua';
@@ -333,131 +333,154 @@
     }
 
     function render() {
-      const q = (document.querySelector('#search').value || '').trim().toLowerCase();
-      const list = bikes
-        .map((b, idx) => ({ b, idx }))
-        .filter(({ b }) => {
-          const matchKind = currentKind === 'Semua' || b[7] === currentKind;
-          const haystack = `${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[4]} ${b[5]} ${b[6]} ${b[7]}`.toLowerCase();
-          return matchKind && (!q || haystack.includes(q));
-        })
-        .sort((a, b) => parseRupiah(a.b[2]) - parseRupiah(b.b[2]));
+      try {
+        const q = (document.querySelector('#search').value || '').trim().toLowerCase();
+        const list = bikes
+          .map((b, idx) => ({ b, idx }))
+          .filter(({ b }) => {
+            const matchKind = currentKind === 'Semua' || b[7] === currentKind;
+            const haystack = `${b[0]} ${b[1]} ${b[2]} ${b[3]} ${b[4]} ${b[5]} ${b[6]} ${b[7]}`.toLowerCase();
+            return matchKind && (!q || haystack.includes(q));
+          })
+          .sort((a, b) => parseRupiah(a.b[2]) - parseRupiah(b.b[2]));
 
-      document.querySelector('#count').textContent = `${list.length} dari ${bikes.length} unit ditampilkan`;
+        document.querySelector('#count').textContent = `${list.length} dari ${bikes.length} unit ditampilkan`;
 
-      if (!list.length) {
-        document.querySelector('#grid').innerHTML = `<div class="empty">Belum ada unit yang cocok dengan filter <strong>${currentKind}</strong>${q ? ` atau pencarian "<strong>${q}</strong>"` : ''}.</div>`;
-        return;
+        if (!list.length) {
+          document.querySelector('#grid').innerHTML = `<div class="empty">Belum ada unit yang cocok dengan filter <strong>${currentKind}</strong>${q ? ` atau pencarian "<strong>${q}</strong>"` : ''}.</div>`;
+          return;
+        }
+
+        document.querySelector('#grid').innerHTML = list.map(({ b, idx }) => {
+          const [brand, model, price, year, cc, plate, loc, kind, emoji, photo] = b;
+          const priceNum = parseRupiah(price);
+          const zx = isZxUnit(brand, model);
+          const st = simState[idx];
+          const dpNum = Math.round(priceNum * (st.dpPct / 100));
+          const kuranganNum = Math.max(0, priceNum - dpNum);
+          const cicilanNum = calcMonthlyInstallment(kuranganNum, st.tenor);
+
+          // Format ringkas pesan WhatsApp untuk tombol "Tanya ketersediaan unit"
+          const waAvailText = encodeURIComponent(
+            [
+              'Halo Jogjamoto, saya mau tanya ketersediaan unit berikut:',
+              `• Unit: ${brand} ${model} (${cc}, ${kind})`,
+              `• Tahun: ${year}`,
+              `• Plat: ${plate}`,
+              `• Harga: Rp ${price}`,
+              'Apakah unit ini masih ready dan bisa jadwalkan pantau?'
+            ].join('\n')
+          );
+
+          // Format ringkas pesan WhatsApp untuk tombol "Ajukan kredit ini" (DP, tenor, & estimasi dinamis)
+          const waCreditText = encodeURIComponent(
+            [
+              'Halo Jogjamoto, saya mau tanya Kredit unit berikut:',
+              `• Unit: ${brand} ${model} (${cc}, ${kind})`,
+              `• Tahun: ${year}`,
+              `• Plat: ${plate}`,
+              `• Harga: Rp ${price}`,
+              `• DP ${st.dpPct}% : (Rp ${formatRupiah(dpNum)})`,
+              `• Tenor ${st.tenor} bulan : (estimasi Rp ${formatRupiah(cicilanNum)}/bln).`,
+              'Bagaimana proses selanjutnya?'
+            ].join('\n')
+          );
+
+          const simHtml = zx
+            ? `
+              <div class="cash-only-box">
+                <b>Khusus seri ZX: Cash Only</b>
+                Unit ZX tidak tersedia untuk simulasi/pengajuan kredit.
+              </div>
+            `
+            : `
+              <div class="sim-box">
+                <div class="sim-title">
+                  <span>Simulasi kredit</span>
+                  <span>DP min. 30% · s.d. 48 bln</span>
+                </div>
+                <div class="sim-row">
+                  <span>DP (${st.dpPct}%)</span>
+                  <b>Rp ${formatRupiah(dpNum)}</b>
+                </div>
+                <input
+                  type="range"
+                  class="sim-range"
+                  min="30"
+                  max="80"
+                  step="5"
+                  value="${st.dpPct}"
+                  data-idx="${idx}"
+                  aria-label="Persentase DP untuk ${brand} ${model}"
+                >
+                <div class="sim-row">
+                  <span>Kurangan</span>
+                  <b>Rp ${formatRupiah(kuranganNum)}</b>
+                </div>
+                <div class="tenor-list">
+                  ${TENORS.map(t => `
+                    <button
+                      type="button"
+                      class="tenor-btn ${st.tenor === t ? 'active' : ''}"
+                      data-idx="${idx}"
+                      data-tenor="${t}"
+                    >${t}b</button>
+                  `).join('')}
+                </div>
+                <div class="sim-result">
+                  <span>Angsuran / bln (${st.tenor} bln)</span>
+                  <strong>Rp ${formatRupiah(cicilanNum)}</strong>
+                </div>
+                <div class="sim-note">
+                  Syarat: min. 21 thn, khusus KTP &amp; domisili DIY, foto KTP, KK, buku nikah, &amp; BI Check aman.
+                </div>
+              </div>
+            `;
+
+          const actionButtonsHtml = zx
+            ? `
+              <div class="detail">
+                <a class="btn-credit" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waAvailText}">Tanya ketersediaan unit ↗</a>
+              </div>
+            `
+            : `
+              <div class="detail">
+                <a class="btn-avail" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waAvailText}">Tanya ketersediaan unit ↗</a>
+                <a class="btn-credit" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waCreditText}">Ajukan kredit ini ↗</a>
+              </div>
+            `;
+
+          return `
+            <article class="card">
+              <div class="bike">
+                <span class="badge">${kind.toUpperCase()}</span>
+                <div class="bike-fallback">
+                  ${getBikeSvg(kind, brand)}
+                  <span class="bike-fallback-label">${brand} ${model}</span>
+                </div>
+                <img class="bike-photo" src="${photo}" alt="${brand} ${model} ${year}" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <div class="info">
+                <div class="brand">${brand.toUpperCase()} · ${cc.toUpperCase()}</div>
+                <h3>${model}</h3>
+                <div class="price">Rp ${price}</div>
+                <div class="cash-nego">Pembelian cash masih bisa nego</div>
+                <div class="meta">
+                  <span>Thn ${year}</span>
+                  <span>${plate}</span>
+                </div>
+                ${simHtml}
+                ${actionButtonsHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        bindSimulationEvents();
+      } catch (err) {
+        console.error('Gagal merender katalog:', err);
+        document.querySelector('#grid').innerHTML = `<div class="empty">Terjadi kendala saat memuat katalog. Silakan muat ulang halaman.</div>`;
       }
-
-      document.querySelector('#grid').innerHTML = list.map(({ b, idx }) => {
-        const [brand, model, price, year, cc, plate, loc, kind, emoji, photo] = b;
-        const priceNum = parseRupiah(price);
-        const zx = isZxUnit(brand, model);
-        const st = simState[idx];
-        const dpNum = Math.round(priceNum * (st.dpPct / 100));
-        const kuranganNum = Math.max(0, priceNum - dpNum);
-        const cicilanNum = calcMonthlyInstallment(kuranganNum, st.tenor);
-
-        const waAvailText = encodeURIComponent(
-          `Halo Jogjamoto, apakah motor ${brand} ${model} (${cc}) tahun ${year} [${plate}]${zx ? ' (pembelian cash, bisa nego)' : ' (cash bisa nego / kredit)'} ini masih tersedia?`
-        );
-
-        const waCreditText = encodeURIComponent(
-          `Halo Jogjamoto, saya mau ambil kredit motor ${brand} ${model} (${cc}) tahun ${year} [${plate}] harga Rp ${price} dengan DP ${st.dpPct}% (Rp ${formatRupiah(dpNum)}), kurangan Rp ${formatRupiah(kuranganNum)}, dan tenor ${st.tenor} bulan (estimasi Rp ${formatRupiah(cicilanNum)}/bln). Bagaimana proses selanjutnya?`
-        );
-
-        const simHtml = zx
-          ? `
-            <div class="cash-only-box">
-              <b>Khusus seri ZX: Cash Only</b>
-              Unit ZX tidak tersedia untuk simulasi/pengajuan kredit.
-            </div>
-          `
-          : `
-            <div class="sim-box">
-              <div class="sim-title">
-                <span>Simulasi kredit</span>
-                <span>DP min. 30% · s.d. 48 bln</span>
-              </div>
-              <div class="sim-row">
-                <span>DP (${st.dpPct}%)</span>
-                <b>Rp ${formatRupiah(dpNum)}</b>
-              </div>
-              <input
-                type="range"
-                class="sim-range"
-                min="30"
-                max="80"
-                step="5"
-                value="${st.dpPct}"
-                data-idx="${idx}"
-                aria-label="Persentase DP untuk ${brand} ${model}"
-              >
-              <div class="sim-row">
-                <span>Kurangan</span>
-                <b>Rp ${formatRupiah(kuranganNum)}</b>
-              </div>
-              <div class="tenor-list">
-                ${TENORS.map(t => `
-                  <button
-                    type="button"
-                    class="tenor-btn ${st.tenor === t ? 'active' : ''}"
-                    data-idx="${idx}"
-                    data-tenor="${t}"
-                  >${t}b</button>
-                `).join('')}
-              </div>
-              <div class="sim-result">
-                <span>Angsuran / bln (${st.tenor} bln)</span>
-                <strong>Rp ${formatRupiah(cicilanNum)}</strong>
-              </div>
-              <div class="sim-note">
-                Syarat: min. 21 thn, khusus KTP &amp; domisili DIY, foto KTP, KK, buku nikah, &amp; BI Check aman.
-              </div>
-            </div>
-          `;
-
-        const actionButtonsHtml = zx
-          ? `
-            <div class="detail">
-              <a class="btn-credit" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waAvailText}">Tanya ketersediaan unit ↗</a>
-            </div>
-          `
-          : `
-            <div class="detail">
-              <a class="btn-avail" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waAvailText}">Tanya ketersediaan unit ↗</a>
-              <a class="btn-credit" target="_blank" rel="noreferrer" href="https://wa.me/${WA_NUMBER}?text=${waCreditText}">Ajukan kredit ini ↗</a>
-            </div>
-          `;
-
-        return `
-          <article class="card">
-            <div class="bike">
-              <span class="badge">${kind.toUpperCase()}</span>
-              <div class="bike-fallback">
-                ${getBikeSvg(kind, brand)}
-                <span class="bike-fallback-label">${brand} ${model}</span>
-              </div>
-              <img class="bike-photo" src="${photo}" alt="${brand} ${model} ${year}" loading="lazy" onerror="this.remove()">
-            </div>
-            <div class="info">
-              <div class="brand">${brand.toUpperCase()} · ${cc.toUpperCase()}</div>
-              <h3>${model}</h3>
-              <div class="price">Rp ${price}</div>
-              <div class="cash-nego">Pembelian cash masih bisa nego</div>
-              <div class="meta">
-                <span>Thn ${year}</span>
-                <span>${plate}</span>
-              </div>
-              ${simHtml}
-              ${actionButtonsHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      bindSimulationEvents();
     }
 
     function bindSimulationEvents() {
